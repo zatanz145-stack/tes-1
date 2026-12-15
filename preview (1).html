@@ -1,0 +1,646 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Nauu ❤️</title>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+  }
+}
+</script>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Trebuchet MS', sans-serif;
+  overflow: hidden;
+  background: #ffe0ec;
+  color: #ad315d;
+}
+
+.page {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow: hidden;
+  transition: opacity .7s, transform .7s;
+}
+
+.hidden {
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(1.15);
+  z-index: -1;
+}
+
+/* HALAMAN PERTAMA */
+
+#page1 {
+  background:
+    radial-gradient(circle at 20% 20%, #fff5fa, transparent 40%),
+    linear-gradient(135deg, #ffd6e6, #ffb6d1, #ffe6ef);
+}
+
+h1 {
+  font-size: clamp(30px, 6vw, 48px);
+  margin-bottom: 8px;
+  text-shadow: 2px 3px 5px #ffffff;
+}
+
+.subtitle {
+  font-size: 16px;
+  margin-bottom: 10px;
+}
+
+#heart3d {
+  width: min(90vw, 420px);
+  height: 340px;
+  cursor: grab;
+  touch-action: pan-y;
+}
+
+#heart3d:active {
+  cursor: grabbing;
+}
+
+.hint {
+  font-size: 12px;
+  margin: -5px 0 20px;
+  opacity: .75;
+}
+
+.buttons {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  min-height: 65px;
+  width: 100%;
+}
+
+button {
+  border: none;
+  border-radius: 30px;
+  padding: 14px 32px;
+  font-size: 17px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: .2s;
+  box-shadow: 0 5px 12px #d66a9560;
+}
+
+#yes {
+  background: #ff4f91;
+  color: white;
+}
+
+#yes:hover {
+  transform: scale(1.12);
+  background: #ed2874;
+}
+
+#no {
+  background: white;
+  color: #ec5285;
+  position: relative;
+  z-index: 10;
+}
+
+.sticker {
+  position: absolute;
+  font-size: 35px;
+  animation: float 3s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.s1 { top: 12%; left: 12%; }
+.s2 { top: 20%; right: 12%; animation-delay: .7s; }
+.s3 { bottom: 12%; left: 15%; animation-delay: 1.2s; }
+.s4 { bottom: 13%; right: 15%; animation-delay: .4s; }
+
+@keyframes float {
+  0%,100% { transform: translateY(0) rotate(-8deg); }
+  50% { transform: translateY(-18px) rotate(10deg); }
+}
+
+/* HALAMAN KEDUA */
+
+#page2 {
+  background:
+    radial-gradient(circle at top, #fff1f7, transparent 50%),
+    linear-gradient(135deg, #ff8db8, #ffb1d0, #f875a9);
+  color: white;
+}
+
+#page2 h1 {
+  font-size: clamp(28px, 6vw, 52px);
+  color: white;
+  text-shadow: 2px 4px 10px #c33a72;
+  padding: 0 20px;
+  animation: pop .8s ease;
+}
+
+.message {
+  font-size: clamp(17px, 4vw, 22px);
+  line-height: 1.8;
+  margin: 20px;
+  max-width: 600px;
+  text-shadow: 1px 2px 5px #b43c72;
+  animation: pop 1.2s ease;
+}
+
+.love-big {
+  font-size: 90px;
+  animation: heartbeat 1s infinite;
+  filter: drop-shadow(0 8px 10px #c63b77);
+}
+
+@keyframes heartbeat {
+  0%,100% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+}
+
+@keyframes pop {
+  from { opacity: 0; transform: scale(.5); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.extra {
+  background: white;
+  color: #ec5285;
+  margin-top: 15px;
+}
+
+.music {
+  position: fixed;
+  top: 15px;
+  right: 15px;
+  z-index: 100;
+  background: white;
+  color: #e74781;
+  padding: 10px 17px;
+  font-size: 13px;
+}
+
+#hug {
+  background: #fff;
+  color: #ed5287;
+  margin-top: 15px;
+}
+
+#hug:hover, .extra:hover {
+  transform: scale(1.1);
+}
+
+#particles {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+  overflow: hidden;
+}
+
+.particle {
+  position: absolute;
+  bottom: -40px;
+  animation: rise linear forwards;
+  opacity: .8;
+}
+
+@keyframes rise {
+  to {
+    transform: translateY(-110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+#popup {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%,-50%) scale(0);
+  background: white;
+  color: #e74781;
+  padding: 25px;
+  border-radius: 25px;
+  width: min(85%, 350px);
+  z-index: 200;
+  box-shadow: 0 10px 40px #8d285855;
+  transition: .3s;
+  text-align: center;
+}
+
+#popup.show {
+  transform: translate(-50%,-50%) scale(1);
+}
+
+#popup button {
+  margin-top: 15px;
+  background: #ff78a8;
+  color: white;
+}
+</style>
+</head>
+
+<body>
+
+<button class="music" onclick="toggleMusic()" id="musicBtn">
+  🎵 Musik: OFF
+</button>
+
+<div id="particles"></div>
+
+<!-- HALAMAN PERTAMA -->
+
+<section class="page" id="page1">
+
+  <div class="sticker s1">🐻</div>
+  <div class="sticker s2">💗</div>
+  <div class="sticker s3">🐰</div>
+  <div class="sticker s4">🌷</div>
+
+  <h1>Haii Nauuu! 💗</h1>
+  <p class="subtitle">aku mau nanya sesuatu nihh...</p>
+
+  <div id="heart3d"></div>
+
+  <p class="hint">✨ Sentuh dan geser love-nya untuk memutar 360° ✨</p>
+
+  <h1 style="font-size:30px">nauu cape?</h1>
+  <p class="subtitle">jawab yang jujur yaa hehe 🥺</p>
+
+  <div class="buttons">
+    <button id="yes" onclick="answerYes()">IYAA 💗</button>
+    <button id="no">NGGAA 🙄</button>
+  </div>
+
+</section>
+
+<!-- HALAMAN KEDUA -->
+
+<section class="page hidden" id="page2">
+
+  <div class="love-big">💗</div>
+
+  <h1>SEMANGATT YAAA SAYANGG!!</h1>
+
+  <p class="message">
+    walaupun capeee, aku temeninn kokk 🥺💕
+    <br>
+    jangan lupa istirahat yaa!
+    <br>
+    kamu udah hebat banget hari inii.
+    <br>
+    jangan terlalu keras sama diri sendiri yaa.
+    <br>
+    aku percaya kamu bisa lewatin semuanya! 🌷
+  </p>
+
+  <div style="font-size:35px; margin:10px">
+    🧸 💗 🐰 💕 🌸
+  </div>
+
+  <button id="hug" onclick="showHug()">
+    Pencet buat pelukk 🤗
+  </button>
+
+  <button class="extra" onclick="showExtra()">
+    Ada pesan lagii 💌
+  </button>
+
+</section>
+
+<div id="popup">
+  <div style="font-size:55px">🤗💗</div>
+  <h2 id="popupTitle">Peluk jauhhh!</h2>
+  <p id="popupText" style="margin-top:10px">
+    sini aku peluk duluu, jangan sedih yaa 🥺
+  </p>
+  <button onclick="closePopup()">Awww 💗</button>
+</div>
+
+<script type="module">
+import * as THREE from 'three';
+
+// MEMBUAT LOVE 3D
+
+const container = document.getElementById('heart3d');
+
+const scene = new THREE.Scene();
+
+const camera = new THREE.PerspectiveCamera(
+  45,
+  container.clientWidth / container.clientHeight,
+  0.1,
+  100
+);
+
+camera.position.z = 6;
+
+const renderer = new THREE.WebGLRenderer({
+  antialias: true,
+  alpha: true
+});
+
+renderer.setSize(container.clientWidth, container.clientHeight);
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.setClearColor(0x000000, 0);
+
+container.appendChild(renderer.domElement);
+
+scene.add(new THREE.AmbientLight(0xffffff, 1.8));
+
+const light = new THREE.PointLight(0xffffff, 35);
+light.position.set(2, 3, 5);
+scene.add(light);
+
+// Bentuk hati menggunakan geometri 3D
+
+const shape = new THREE.Shape();
+
+shape.moveTo(0, 0.35);
+shape.bezierCurveTo(-0.15, 0.65, -0.85, 0.8, -0.9, 0.15);
+shape.bezierCurveTo(-1, -0.4, -0.4, -0.85, 0, -1.25);
+shape.bezierCurveTo(0.4, -0.85, 1, -0.4, 0.9, 0.15);
+shape.bezierCurveTo(0.85, 0.8, 0.15, 0.65, 0, 0.35);
+
+const geometry = new THREE.ExtrudeGeometry(shape, {
+  depth: 0.45,
+  bevelEnabled: true,
+  bevelSegments: 5,
+  steps: 2,
+  bevelSize: 0.12,
+  bevelThickness: 0.12,
+  curveSegments: 32
+});
+
+geometry.center();
+
+const material = new THREE.MeshPhysicalMaterial({
+  color: 0xff176b,
+  metalness: 0.2,
+  roughness: 0.18,
+  clearcoat: 1,
+  clearcoatRoughness: 0.08
+});
+
+const heart = new THREE.Mesh(geometry, material);
+heart.scale.set(1.45, 1.45, 1.45);
+scene.add(heart);
+
+// Partikel bintang kecil
+
+const starGeometry = new THREE.BufferGeometry();
+const starPositions = [];
+
+for(let i = 0; i < 180; i++) {
+  starPositions.push(
+    (Math.random() - .5) * 9,
+    (Math.random() - .5) * 7,
+    (Math.random() - .5) * 4
+  );
+}
+
+starGeometry.setAttribute(
+  'position',
+  new THREE.Float32BufferAttribute(starPositions, 3)
+);
+
+const stars = new THREE.Points(
+  starGeometry,
+  new THREE.PointsMaterial({
+    color: 0xffffff,
+    size: 0.045,
+    transparent: true,
+    opacity: .8
+  })
+);
+
+scene.add(stars);
+
+// Interaksi putar dengan mouse
+
+let dragging = false;
+let previousX = 0;
+let previousY = 0;
+let velocityX = 0;
+let velocityY = 0;
+
+container.addEventListener('pointerdown', e => {
+  dragging = true;
+  previousX = e.clientX;
+  previousY = e.clientY;
+});
+
+window.addEventListener('pointerup', () => {
+  dragging = false;
+});
+
+window.addEventListener('pointermove', e => {
+  if(!dragging) return;
+
+  velocityY = (e.clientX - previousX) * 0.012;
+  velocityX = (e.clientY - previousY) * 0.012;
+
+  previousX = e.clientX;
+  previousY = e.clientY;
+});
+
+function animate() {
+  requestAnimationFrame(animate);
+
+  if(!dragging) {
+    heart.rotation.y += 0.008 + velocityY;
+    heart.rotation.x += velocityX;
+    velocityX *= 0.94;
+    velocityY *= 0.94;
+  } else {
+    heart.rotation.y += velocityY;
+    heart.rotation.x += velocityX;
+  }
+
+  stars.rotation.y += .0008;
+
+  const pulse = 1 + Math.sin(Date.now() * .002) * .035;
+  heart.scale.set(1.45*pulse, 1.45*pulse, 1.45*pulse);
+
+  renderer.render(scene, camera);
+}
+
+animate();
+
+window.addEventListener('resize', () => {
+  camera.aspect = container.clientWidth / container.clientHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(container.clientWidth, container.clientHeight);
+});
+
+</script>
+
+<script>
+
+// TOMBOL NGGA KABUR
+
+const noButton = document.getElementById('no');
+
+function moveNo() {
+  const margin = 20;
+  const maxX = window.innerWidth - noButton.offsetWidth - margin;
+  const maxY = window.innerHeight - noButton.offsetHeight - margin;
+
+  noButton.style.position = 'fixed';
+  noButton.style.left = Math.max(margin, Math.random() * maxX) + 'px';
+  noButton.style.top = Math.max(margin, Math.random() * maxY) + 'px';
+}
+
+noButton.addEventListener('mouseenter', moveNo);
+
+noButton.addEventListener('touchstart', e => {
+  e.preventDefault();
+  moveNo();
+});
+
+// PINDAH HALAMAN
+
+function answerYes() {
+  document.getElementById('page1').classList.add('hidden');
+
+  setTimeout(() => {
+    document.getElementById('page2').classList.remove('hidden');
+    startHearts();
+    burst();
+  }, 500);
+}
+
+// HUJAN HATI
+
+let rainInterval;
+
+function startHearts() {
+  if(rainInterval) clearInterval(rainInterval);
+
+  rainInterval = setInterval(() => {
+    const emojis = ['💗','💕','💖','💘','🌸','✨','🦋'];
+
+    const particle = document.createElement('div');
+    particle.className = 'particle';
+    particle.innerText = emojis[Math.floor(Math.random()*emojis.length)];
+
+    particle.style.left = Math.random()*100 + 'vw';
+    particle.style.fontSize = (15 + Math.random()*25) + 'px';
+    particle.style.animationDuration = (3 + Math.random()*4) + 's';
+
+    document.getElementById('particles').appendChild(particle);
+
+    setTimeout(() => particle.remove(), 7000);
+  }, 180);
+}
+
+// EFEK LEDAKAN LOVE
+
+function burst() {
+  for(let i=0; i<45; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    p.innerText = ['💗','💖','💕','✨'][Math.floor(Math.random()*4)];
+
+    p.style.left = Math.random()*100 + 'vw';
+    p.style.bottom = '10px';
+    p.style.fontSize = '25px';
+    p.style.animationDuration = (2 + Math.random()*3) + 's';
+
+    document.getElementById('particles').appendChild(p);
+    setTimeout(() => p.remove(), 5000);
+  }
+}
+
+// POPUP
+
+function showHug() {
+  document.getElementById('popupTitle').innerText = 'Peluk jauhhh!!';
+  document.getElementById('popupText').innerText =
+    'Sini sini aku peluk duluu 🤗💗 semuanyaa bakal baik-baik ajaa!';
+  document.getElementById('popup').classList.add('show');
+  burst();
+}
+
+function showExtra() {
+  document.getElementById('popupTitle').innerText = 'Satu lagii 💌';
+  document.getElementById('popupText').innerText =
+    'Jangan lupa makan, minum air putih, dan istirahat. Kamu juga harus sayang sama diri kamu sendiri yaa! I am proud of youu 💗';
+  document.getElementById('popup').classList.add('show');
+}
+
+function closePopup() {
+  document.getElementById('popup').classList.remove('show');
+}
+
+// MUSIK SEDERHANA
+
+let audioContext;
+let musicTimer;
+let musicOn = false;
+let noteIndex = 0;
+
+const notes = [523.25, 659.25, 783.99, 659.25, 587.33, 659.25, 523.25, 392];
+
+function playNote() {
+  if(!audioContext || !musicOn) return;
+
+  const oscillator = audioContext.createOscillator();
+  const gain = audioContext.createGain();
+
+  oscillator.type = 'sine';
+  oscillator.frequency.value = notes[noteIndex % notes.length];
+
+  gain.gain.setValueAtTime(.0001, audioContext.currentTime);
+  gain.gain.exponentialRampToValueAtTime(.07, audioContext.currentTime + .04);
+  gain.gain.exponentialRampToValueAtTime(.0001, audioContext.currentTime + .35);
+
+  oscillator.connect(gain);
+  gain.connect(audioContext.destination);
+
+  oscillator.start();
+  oscillator.stop(audioContext.currentTime + .4);
+
+  noteIndex++;
+}
+
+function toggleMusic() {
+  const btn = document.getElementById('musicBtn');
+
+  if(!musicOn) {
+    audioContext = audioContext || new AudioContext();
+    audioContext.resume();
+    musicOn = true;
+
+    playNote();
+    musicTimer = setInterval(playNote, 400);
+
+    btn.innerText = '🎵 Musik: ON';
+  } else {
+    musicOn = false;
+    clearInterval(musicTimer);
+    btn.innerText = '🎵 Musik: OFF';
+  }
+}
+
+</script>
+
+</body>
+</html>
